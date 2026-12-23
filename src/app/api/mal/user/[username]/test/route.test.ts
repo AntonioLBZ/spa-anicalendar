@@ -1,6 +1,7 @@
 import { checkBotId } from 'botid/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { botClassification, humanClassification } from '../../../test/botid';
 import { GET } from '../route';
 
 vi.mock('botid/server', () => ({ checkBotId: vi.fn() }));
@@ -34,7 +35,7 @@ describe('GET /api/mal/user/[username]', () => {
         fetchMock = vi.fn();
         vi.stubGlobal('fetch', fetchMock);
         vi.spyOn(console, 'error').mockImplementation(() => {});
-        vi.mocked(checkBotId).mockResolvedValue({ isHuman: true, isBot: false, isVerifiedBot: false, bypassed: false });
+        vi.mocked(checkBotId).mockResolvedValue(humanClassification);
     });
 
     afterEach(() => {
@@ -87,12 +88,7 @@ describe('GET /api/mal/user/[username]', () => {
     });
 
     it('rejects a request BotID flags as a bot with 403 and makes no upstream call', async () => {
-        vi.mocked(checkBotId).mockResolvedValueOnce({
-            isHuman: false,
-            isBot: true,
-            isVerifiedBot: false,
-            bypassed: false,
-        });
+        vi.mocked(checkBotId).mockResolvedValueOnce(botClassification);
 
         const response = await GET(new Request('http://localhost/api/mal/user/lanzorzx'), params('lanzorzx'));
 
