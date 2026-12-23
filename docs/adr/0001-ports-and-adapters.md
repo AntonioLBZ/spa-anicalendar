@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-23
 tags: [architecture, domain]
 summary: 'Keep calendar rules independent of frameworks and connect external services through application ports.'

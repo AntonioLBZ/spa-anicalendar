@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-23
 tags: [architecture, providers, airing]
 summary: 'Personal lists, the seasonal catalogue, and airing lookups are separate roles wired together in composition.'

@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-23
 tags: [architecture, storage, privacy]
 summary: 'Keep preferences and hidden entries in a browser storage adapter and preserve existing keys and scopes.'
