@@ -1,0 +1,19 @@
+pnpm-lock.yaml
+  s_7640a182b14578::t_b69787ef8c1e4c 1-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "67d3120158a5c2ff8718d432d4759658a475aec0",
+  "prompts": {},
+  "sessions": {
+    "s_7640a182b14578": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5f9c2cc7ffecETf3CLN0UuCbG",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "AntonioLBinditex <antoniolb@ext.inditex.com>"
+    }
+  }
+}
