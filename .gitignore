@@ -4,6 +4,7 @@ package-lock.json
 .pnp
 .pnp.js
 .yarn/install-state.gz
+.tool-versions
 
 # Testing
 coverage
@@ -27,8 +28,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # Local env files
-.env*.local
 .env
+.env*.local
+.env*
 
 # Vercel
 .vercel
@@ -44,10 +46,7 @@ next-env.d.ts
 # AI
 .omc
 .claude
-AGENTS.md
-CLAUDE.md
 .mcp.json
 .agents
 skills-lock.json
 .rtk
-.env*
