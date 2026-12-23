@@ -4,6 +4,8 @@ import prettierConfig from 'eslint-config-prettier/flat';
 const presentationPaths = ['./src/app', './src/components', './src/contexts', './src/features', './src/lib'];
 const providerAdapters = './src/adapters/providers';
 const providerNames = ['anilist', 'kitsu', 'mal'];
+const frameworkModules = String.raw`^(?:(?:react(?:-dom)?|next(?:-intl)?)(?:$|\u002F)|@tanstack\u002F)`;
+const frameworkImportMessage = 'Use a presentation adapter for framework-specific code.';
 
 const eslintConfig = [
     {
@@ -88,9 +90,14 @@ const eslintConfig = [
                             message: 'Shared components cannot import from app.',
                         },
                         {
-                            target: './src/lib',
+                            target: [
+                                './src/lib',
+                                './src/adapters/react-query',
+                                './src/adapters/storage',
+                                './src/composition',
+                            ],
                             from: './src/app',
-                            message: 'Lib cannot import from app.',
+                            message: 'Shared code and adapters cannot import from app.',
                         },
                         {
                             target: './src/contexts',
@@ -108,27 +115,28 @@ const eslintConfig = [
         },
     },
     {
-        files: ['src/{domain,application}/**/*.ts'],
+        files: ['src/{domain,application}/**/*.{ts,tsx,js,jsx}'],
         rules: {
             'no-restricted-imports': [
                 'error',
                 {
                     patterns: [
                         {
-                            group: [
-                                'react',
-                                'react/**',
-                                'react-dom',
-                                'react-dom/**',
-                                'next',
-                                'next/**',
-                                'next-intl',
-                                'next-intl/**',
-                                '@tanstack/**',
-                            ],
-                            message: 'Use a presentation adapter for framework-specific code.',
+                            regex: frameworkModules,
+                            message: frameworkImportMessage,
                         },
                     ],
+                },
+            ],
+            'no-restricted-syntax': [
+                'error',
+                {
+                    selector: `ImportExpression[source.value=/${frameworkModules}/]`,
+                    message: frameworkImportMessage,
+                },
+                {
+                    selector: `ImportExpression > TemplateLiteral[expressions.length=0] > TemplateElement[value.cooked=/${frameworkModules}/]`,
+                    message: frameworkImportMessage,
                 },
             ],
         },
