@@ -1,0 +1,14 @@
+eslint.config.mjs
+  h_d4e4638a3ad1fe 7-8,93-98,100,118,125-126,131-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23fb75ebbd0f1934b67be4db40bae34c4c16849d",
+  "prompts": {},
+  "humans": {
+    "h_d4e4638a3ad1fe": {
+      "author": "AntonioLBinditex <antoniolb@ext.inditex.com>"
+    }
+  }
+}
