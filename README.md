@@ -33,6 +33,8 @@ Almost all data fetching and rendering happens client-side, but `src/app/api/mal
 - [`src/application/airing/`](src/application/airing/) defines the interfaces for personal lists, seasonal browsing and schedule lookups. The [composition module](src/composition/airing.ts) connects them to the concrete providers.
 - [`src/adapters/`](src/adapters/) contains provider clients, React Query and browser storage. AniList supplies the seasonal catalogue and fills in schedules for Kitsu and MyAnimeList lists. Each list adapter translates its own API response before returning entries to the calendar.
 
+The reasoning behind these boundaries is in the [architecture decision records](docs/adr/).
+
 ## Getting started
 
 ```bash
