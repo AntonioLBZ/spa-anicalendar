@@ -27,6 +27,12 @@ A mostly client-side app that shows when your anime airs. Enter your username an
 
 Almost all data fetching and rendering happens client-side, but `src/app/api/mal/**` are server route handlers that proxy the MyAnimeList API so its client credential never reaches the browser.
 
+## Architecture
+
+- [`src/domain/`](src/domain/) holds normalized anime data and calendar rules that run independently of React and the providers.
+- [`src/application/airing/`](src/application/airing/) defines the interfaces for personal lists, seasonal browsing and schedule lookups. The [composition module](src/composition/airing.ts) connects them to the concrete providers.
+- [`src/adapters/`](src/adapters/) contains provider clients, React Query and browser storage. AniList supplies the seasonal catalogue and fills in schedules for Kitsu and MyAnimeList lists. Each list adapter translates its own API response before returning entries to the calendar.
+
 ## Getting started
 
 ```bash
