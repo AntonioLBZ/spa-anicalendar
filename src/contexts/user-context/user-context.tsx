@@ -5,7 +5,7 @@ import { useState, useMemo, type ReactNode } from 'react';
 import { createContext } from '@/lib/context';
 
 import type { UserContextValue } from './user-context.types';
-import type { User } from '@/services';
+import type { User } from '@/domain/anime';
 
 const [UserContext, useUserContext] = createContext<UserContextValue>();
 

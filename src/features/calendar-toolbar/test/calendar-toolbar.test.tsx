@@ -5,8 +5,8 @@ import { IntlTestWrapper as Wrapper } from '@/lib/test/intl-wrapper';
 
 import { CalendarToolbar } from '../calendar-toolbar';
 
-import type { CalendarStats } from '@/lib/airing';
-import type { User } from '@/services';
+import type { CalendarStats } from '@/domain/airing';
+import type { User } from '@/domain/anime';
 
 const { useUserContext } = vi.hoisted(() => ({ useUserContext: vi.fn() }));
 

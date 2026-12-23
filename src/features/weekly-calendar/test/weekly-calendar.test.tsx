@@ -2,28 +2,15 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SettingsProvider } from '@/contexts';
-import { getTodayIndex } from '@/lib/airing';
 import { IntlTestWrapper } from '@/lib/test/intl-wrapper';
 import { MemoryStorage } from '@/lib/test/memory-storage';
 
 import { WeeklyCalendar } from '../weekly-calendar';
 
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 import type { ReactNode } from 'react';
 
 const memoryStorage = new MemoryStorage();
-
-// `getAiringDay` normally derives a day-of-week index from a real Unix
-// timestamp + timezone. To keep this test deterministic and
-// timezone-independent, the mock treats the `airingAt` value itself as the
-// day index (0-6) — test entries encode their target day directly.
-vi.mock('@/lib/airing', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@/lib/airing')>();
-    return {
-        ...actual,
-        getAiringDay: (airingAt: number) => airingAt,
-    };
-});
 
 const Wrapper = (props: { children: ReactNode }) => (
     <IntlTestWrapper>
@@ -46,7 +33,7 @@ const setStoredSettings = (overrides: Partial<typeof DEFAULT_STORED_SETTINGS>) =
     memoryStorage.setItem(STORAGE_KEY, JSON.stringify({ ...DEFAULT_STORED_SETTINGS, ...overrides }));
 };
 
-const makeEntry = (id: number, dayIndex: number): AnimeEntry => ({
+const makeEntry = (id: number, dayIndex: number, weeksAhead = 0): AnimeEntry => ({
     id,
     mediaId: id,
     title: `Anime ${id}`,
@@ -59,7 +46,7 @@ const makeEntry = (id: number, dayIndex: number): AnimeEntry => ({
     genres: [],
     progress: 1,
     repeat: 0,
-    nextAiringEpisode: { airingAt: dayIndex, episode: 2 },
+    nextAiringEpisode: { airingAt: new Date(2026, 0, 5 + dayIndex + 7 * weeksAhead, 9).getTime() / 1000, episode: 2 },
 });
 
 beforeEach(() => {
@@ -68,6 +55,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
 });
 
@@ -162,10 +150,10 @@ describe('WeeklyCalendar loading state', () => {
 
 describe("WeeklyCalendar today's column", () => {
     it('dims entries whose episode already aired today, and only in that column', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(2026, 0, 7, 12));
         setStoredSettings({ calendarLayout: 'grid' });
-        const todayIndex = getTodayIndex('monday');
-        // The mocked airing day is the timestamp itself, so these episodes are long past, not later today
-        const entries = [makeEntry(1, todayIndex), makeEntry(2, (todayIndex + 1) % 7)];
+        const entries = [makeEntry(1, 2, 1), makeEntry(2, 3)];
 
         render(<WeeklyCalendar entries={entries} />, { wrapper: Wrapper });
 

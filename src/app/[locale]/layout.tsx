@@ -5,13 +5,13 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Suspense, type ReactNode } from 'react';
 
+import { CANONICAL_ORIGIN } from '@/adapters/storage/site-migration';
 import { DomainMoveDialog } from '@/features/domain-move-dialog';
 import { Footer } from '@/features/footer';
 import { Header } from '@/features/header';
 import { THEME_COLORS } from '@/lib/brand';
 import { inter, overpass } from '@/lib/fonts';
 import { routing } from '@/lib/i18n/routing';
-import { CANONICAL_ORIGIN } from '@/lib/site-migration';
 
 import { Providers } from '../providers';
 

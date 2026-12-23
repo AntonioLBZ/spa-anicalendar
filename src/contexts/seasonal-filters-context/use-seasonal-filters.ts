@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import { createPersistedStore } from '@/lib/create-persisted-store';
+import { createBrowserStore } from '@/adapters/storage/browser-store';
 
 import type { SeasonalFiltersState } from './seasonal-filters-context.types';
 
@@ -16,7 +16,7 @@ const SEASONAL_FILTERS_DEFAULTS: SeasonalFiltersState = {
     contentFilter: 'sfw',
 };
 
-const seasonalFiltersStore = createPersistedStore<SeasonalFiltersState>(
+const seasonalFiltersStore = createBrowserStore<SeasonalFiltersState>(
     STORAGE_KEY,
     SEASONAL_FILTERS_DEFAULTS,
     (defaults, saved) => {

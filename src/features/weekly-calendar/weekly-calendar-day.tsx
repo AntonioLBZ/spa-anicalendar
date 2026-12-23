@@ -2,8 +2,8 @@ import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
 import { Pill } from '@/components';
+import { getDayKey, isAiringToday } from '@/domain/airing';
 import { AnimeCard } from '@/features/anime-card';
-import { getDayKey, isAiringToday } from '@/lib/airing';
 
 import { WeeklyCalendarDayProps } from './weekly-calendar.types';
 

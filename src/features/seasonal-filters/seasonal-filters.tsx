@@ -24,7 +24,7 @@ import { CONTENT_FILTER_OPTIONS, FORMAT_OPTIONS, TOP_N_OPTIONS, USER_LIST_OPTION
 import './seasonal-filters.css';
 
 import type { ContentFilter } from '@/contexts';
-import type { MediaFormat } from '@/services';
+import type { MediaFormat } from '@/domain/anime';
 import type { FormEvent } from 'react';
 
 type SeasonalFiltersTriggerProps = {

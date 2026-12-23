@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 
-import { buildMigrationUrl, CANONICAL_HOST, isLegacyHost } from '@/lib/site-migration';
+import { buildMigrationUrl, CANONICAL_HOST, isLegacyHost } from '@/adapters/storage/site-migration';
 
 const isInstalledApp = () =>
     window.matchMedia('(display-mode: standalone)').matches ||

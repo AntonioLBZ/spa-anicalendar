@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useMemo } from 'react';
 
-import { filterByContent } from '@/features/weekly-calendar';
+import { filterByContent } from '@/domain/airing';
 
 import './cover-mosaic.css';
 

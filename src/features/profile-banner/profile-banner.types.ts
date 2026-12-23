@@ -1,4 +1,4 @@
-import type { Provider, User } from '@/services';
+import type { Provider, User } from '@/domain/anime';
 
 type ProfileBannerProps = {
     /** The viewed user; absent while it loads, which keeps the banner's space without its identity. */

@@ -5,12 +5,13 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { Form } from 'react-aria-components';
 
+import { userQueryOptions } from '@/adapters/react-query/airing';
+import { UserNotFoundError } from '@/application/airing/errors';
 import { Button, Divider, Field, Link, Radio } from '@/components';
 import { useSettingsContext } from '@/contexts';
 import { PROVIDER_LABELS, SOURCE_OPTIONS } from '@/contexts/settings-context/options';
 import { CoverMosaic } from '@/features/cover-mosaic';
 import { Link as NavLink, useRouter } from '@/lib/i18n/navigation';
-import { getProvider, isUserNotFoundError, userQueryKey } from '@/services';
 
 import { useSeasonalAiringData } from './airing/use-seasonal-airing-data';
 
@@ -50,18 +51,14 @@ export default function HomePage() {
 
         setIsSubmitting(true);
         try {
-            const api = getProvider(provider);
-            await queryClient.fetchQuery({
-                queryKey: userQueryKey(provider, trimmed),
-                queryFn: () => api.getUserByName(trimmed),
-            });
+            await queryClient.fetchQuery(userQueryOptions(provider, trimmed));
             setLastUsername(trimmed);
             router.push(`/airing/${encodeURIComponent(trimmed)}`);
         } catch (error) {
             // Anything but "not found" means the provider couldn't be reached: it's down, blocks CORS during
             // maintenance, or the connection is offline
             setErrorMessage(
-                isUserNotFoundError(error)
+                error instanceof UserNotFoundError
                     ? t('errorUserNotFound')
                     : t('errorProviderUnavailable', { provider: PROVIDER_LABELS[provider] })
             );

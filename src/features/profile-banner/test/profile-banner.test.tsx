@@ -5,7 +5,7 @@ import { IntlTestWrapper } from '@/lib/test/intl-wrapper';
 
 import { ProfileBanner } from '../profile-banner';
 
-import type { User } from '@/services';
+import type { User } from '@/domain/anime';
 
 const user: User = {
     id: 42,
@@ -33,10 +33,7 @@ describe('ProfileBanner', () => {
             wrapper: IntlTestWrapper,
         });
 
-        // Outside Next's config the image goes through the optimizer, so the source is URL-encoded
-        expect(container.querySelector('.profile-banner__image')?.getAttribute('src')).toContain(
-            encodeURIComponent(user.bannerUrl!)
-        );
+        expect(container.querySelector('.profile-banner__image')).toHaveAttribute('src', user.bannerUrl);
 
         rerender(<ProfileBanner user={{ ...user, bannerUrl: undefined }} provider="myanimelist" />);
 

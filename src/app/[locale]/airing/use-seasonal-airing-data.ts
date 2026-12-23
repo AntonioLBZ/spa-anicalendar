@@ -1,19 +1,15 @@
+import { useSeasonalMedia } from '@/adapters/react-query/airing';
+import { planSeasonalAiring } from '@/application/airing/seasonal';
 import { useSeasonalFilters } from '@/contexts';
-import { getCurrentSeason, getNextSeason } from '@/lib/airing';
-import { useSeasonalMedia } from '@/services';
 
 const useSeasonalAiringData = (which: 'current' | 'next' = 'current') => {
-    const { season, seasonYear } = which === 'next' ? getNextSeason() : getCurrentSeason();
     const { filters } = useSeasonalFilters();
-
-    const seasonalQuery = useSeasonalMedia({
+    const plan = planSeasonalAiring(
         which,
-        season,
-        seasonYear,
-        formats: filters.formats.length > 0 ? filters.formats : undefined,
-        perPage: filters.topN,
-        onlyNewSeason: filters.onlyNewSeason,
-    });
+        { formats: filters.formats, limit: filters.topN, onlyNewSeason: filters.onlyNewSeason },
+        new Date()
+    );
+    const seasonalQuery = useSeasonalMedia(plan);
 
     const entries = seasonalQuery.data ?? [];
 
@@ -25,7 +21,7 @@ const useSeasonalAiringData = (which: 'current' | 'next' = 'current') => {
         data: {
             entries,
             filters,
-            scope: `seasonal:${season}:${seasonYear}`,
+            scope: plan.scope,
         },
         actions: {
             retry: () => seasonalQuery.refetch(),

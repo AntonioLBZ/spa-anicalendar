@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
-import { getDayKey } from '@/lib/airing';
+import { getDayKey } from '@/domain/airing';
 
 import type { WeeklyCalendarSkeletonProps } from './weekly-calendar.types';
 

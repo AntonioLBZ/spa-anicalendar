@@ -1,4 +1,4 @@
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 
 type AiringViewProps = {
     /** Entries to display. */

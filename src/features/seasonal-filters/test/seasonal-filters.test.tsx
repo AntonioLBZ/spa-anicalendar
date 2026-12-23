@@ -7,7 +7,7 @@ import { MemoryStorage } from '@/lib/test/memory-storage';
 
 import { SeasonalFiltersTrigger } from '../seasonal-filters';
 
-import type { User } from '@/services';
+import type { User } from '@/domain/anime';
 import type { ComponentProps } from 'react';
 
 const { useUserContext } = vi.hoisted(() => ({ useUserContext: vi.fn() }));

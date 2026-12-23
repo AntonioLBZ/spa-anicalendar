@@ -1,6 +1,5 @@
-import type { MediaFormat } from '@/services';
-
-type ContentFilter = 'sfw' | 'plus16' | 'plus18';
+import type { ContentFilter } from '@/domain/airing';
+import type { MediaFormat } from '@/domain/anime';
 
 type SeasonalFiltersState = {
     /** Explicitly selected formats. Empty array means "all formats". */

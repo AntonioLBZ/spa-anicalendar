@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 
 import { EyeIcon } from '@/components';
 import { useUserContext } from '@/contexts/user-context';
-import { formatCountdown, getTimeUntilAiring } from '@/lib/airing';
+import { formatCountdown, getTimeUntilAiring } from '@/domain/airing';
 import { richBold } from '@/lib/i18n/rich-text';
 
 import type { CalendarToolbarProps } from './calendar-toolbar.types';

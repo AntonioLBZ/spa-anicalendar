@@ -8,8 +8,8 @@ import { DomainMoveDialog } from '../domain-move-dialog';
 
 const legacy = vi.hoisted(() => ({ value: true }));
 
-vi.mock('@/lib/site-migration', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@/lib/site-migration')>()),
+vi.mock('@/adapters/storage/site-migration', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@/adapters/storage/site-migration')>()),
     isLegacyHost: () => legacy.value,
 }));
 

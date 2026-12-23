@@ -7,7 +7,7 @@ import { IntlTestWrapper } from '@/lib/test/intl-wrapper';
 
 import { AnimeCard } from '../anime-card';
 
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 import type { ReactNode } from 'react';
 
 const Wrapper = (props: { children: ReactNode }) => (

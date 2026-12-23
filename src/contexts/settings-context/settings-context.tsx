@@ -2,9 +2,9 @@
 
 import { useSyncExternalStore, useLayoutEffect, useMemo, useCallback, type ReactNode } from 'react';
 
+import { createBrowserStore } from '@/adapters/storage/browser-store';
 import { withColorTransition } from '@/lib/color-transition';
 import { createContext } from '@/lib/context';
-import { createPersistedStore } from '@/lib/create-persisted-store';
 
 import { DEFAULT_PROVIDER, isProviderEnabled } from './options';
 import { useResolvedTheme } from '../../lib/use-theme';
@@ -19,7 +19,7 @@ import type {
     CalendarLayout,
     SettingsContextValue,
 } from './settings-context.types';
-import type { Provider } from '@/services/api/api.types';
+import type { Provider } from '@/domain/anime';
 
 const STORAGE_KEY = 'anicalendar-settings';
 
@@ -48,7 +48,7 @@ const DEFAULTS: SettingsState = {
 };
 
 // A saved provider that is no longer in the allowlist (`NEXT_PUBLIC_ENABLED_PROVIDERS`) falls back to the default
-const settingsStore = createPersistedStore<SettingsState>(STORAGE_KEY, DEFAULTS, (defaults, saved) => ({
+const settingsStore = createBrowserStore<SettingsState>(STORAGE_KEY, DEFAULTS, (defaults, saved) => ({
     ...defaults,
     ...saved,
     provider: isProviderEnabled(saved.provider) ? saved.provider : defaults.provider,

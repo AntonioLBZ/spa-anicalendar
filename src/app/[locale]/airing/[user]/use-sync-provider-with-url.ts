@@ -7,7 +7,7 @@ import { useSettingsContext } from '@/contexts/settings-context';
 import { SOURCE_OPTIONS } from '@/contexts/settings-context/options';
 import { usePathname, useRouter } from '@/lib/i18n/navigation';
 
-import type { Provider } from '@/services/api/api.types';
+import type { Provider } from '@/domain/anime';
 
 const isValidProvider = (value: string | null): value is Provider =>
     SOURCE_OPTIONS.some((option) => option.value === value);

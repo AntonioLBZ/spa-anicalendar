@@ -3,22 +3,19 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { UserNotFoundError } from '@/application/airing/errors';
 import { SettingsProvider } from '@/contexts';
 import { IntlTestWrapper } from '@/lib/test/intl-wrapper';
 import { MemoryStorage } from '@/lib/test/memory-storage';
-import { AnilistUserNotFoundError } from '@/services/api/anilist/client';
 
 import HomePage from '../page';
 
 import type { ReactNode } from 'react';
 
-const getUserByName = vi.hoisted(() => vi.fn());
+const getUser = vi.hoisted(() => vi.fn());
 const push = vi.hoisted(() => vi.fn());
 
-vi.mock('@/services', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@/services')>()),
-    getProvider: () => ({ getUserByName }),
-}));
+vi.mock('@/composition/airing', () => ({ airing: { getUser } }));
 vi.mock('@/lib/i18n/navigation', () => ({
     useRouter: () => ({ push }),
     Link: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
@@ -51,7 +48,7 @@ const submitUsername = async (username: string) => {
 
 beforeEach(() => {
     vi.stubGlobal('localStorage', memoryStorage);
-    getUserByName.mockReset();
+    getUser.mockReset();
     push.mockReset();
 });
 
@@ -62,7 +59,7 @@ afterEach(() => {
 
 describe('HomePage submit', () => {
     it('names the provider when it cannot be reached, e.g. a CORS-blocked maintenance page', async () => {
-        getUserByName.mockRejectedValue(new TypeError('Failed to fetch'));
+        getUser.mockRejectedValue(new TypeError('Failed to fetch'));
         renderHome();
 
         await submitUsername('someone');
@@ -72,7 +69,7 @@ describe('HomePage submit', () => {
     });
 
     it('keeps the "user not found" message for a missing profile', async () => {
-        getUserByName.mockRejectedValue(new AnilistUserNotFoundError('AniList API error: 404'));
+        getUser.mockRejectedValue(new UserNotFoundError('AniList API error: 404'));
         renderHome();
 
         await submitUsername('nobody');
@@ -82,7 +79,7 @@ describe('HomePage submit', () => {
     });
 
     it('opens the calendar when the user exists', async () => {
-        getUserByName.mockResolvedValue({ id: 1, name: 'someone' });
+        getUser.mockResolvedValue({ id: 1, name: 'someone' });
         renderHome();
 
         await submitUsername('someone');

@@ -1,6 +1,7 @@
-import type { CalendarLayout, WeekStartDay } from '@/contexts/settings-context';
+import type { CalendarLayout } from '@/contexts/settings-context';
+import type { WeekStartDay } from '@/domain/airing';
+import type { AnimeEntry } from '@/domain/anime';
 import type { EntryVisibilityControlsProps } from '@/features/entry-visibility';
-import type { AnimeEntry } from '@/services';
 
 type ResolvedCalendarLayout = Exclude<CalendarLayout, 'auto'>;
 

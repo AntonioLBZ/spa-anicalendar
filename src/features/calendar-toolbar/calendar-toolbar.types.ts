@@ -1,4 +1,4 @@
-import type { CalendarStats } from '@/lib/airing';
+import type { CalendarStats } from '@/domain/airing';
 
 type CalendarToolbarProps = {
     /** Pending/next-airing stats. */

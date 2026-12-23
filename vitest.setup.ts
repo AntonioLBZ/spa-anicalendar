@@ -1,7 +1,16 @@
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { createElement } from 'react';
+import { afterEach, vi } from 'vitest';
+
+import type { ImageProps } from 'next/image';
 
 import '@testing-library/jest-dom/vitest';
+
+vi.mock('next/image', async (importOriginal) => {
+    const { default: Image } = await importOriginal<typeof import('next/image')>();
+    const UnoptimizedImage = (props: ImageProps) => createElement(Image, { unoptimized: true, ...props });
+    return { default: UnoptimizedImage };
+});
 
 // `globals: false` in vitest.config.ts means RTL's automatic per-test cleanup
 // (which detects a global `afterEach`) never registers — do it explicitly.

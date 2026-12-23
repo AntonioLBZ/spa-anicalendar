@@ -3,11 +3,11 @@ import { useMemo } from 'react';
 
 import { Button, ErrorState, Link } from '@/components';
 import { useSeasonalFilters } from '@/contexts';
+import { filterByContent, filterByHidden, getCalendarStats } from '@/domain/airing';
 import { CalendarToolbar } from '@/features/calendar-toolbar';
 import { useEntryVisibility } from '@/features/entry-visibility';
 import { HiddenEntriesNotice } from '@/features/hidden-entries-notice';
-import { filterByContent, filterByHidden, WeeklyCalendar } from '@/features/weekly-calendar';
-import { getCalendarStats } from '@/lib/airing';
+import { WeeklyCalendar } from '@/features/weekly-calendar';
 import { Link as NavLink } from '@/lib/i18n/navigation';
 
 import './airing-view.css';

@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import { createPersistedStore } from '@/lib/create-persisted-store';
+import { createBrowserStore } from '@/adapters/storage/browser-store';
 
 import type { HiddenEntriesNoticeProps } from './hidden-entries-notice.types';
 
 const STORAGE_KEY = 'anicalendar-dismissed-hidden-notices';
 
 // scope → signature of the reasons that were showing when the notice was dismissed
-const dismissedStore = createPersistedStore<Record<string, string>>(STORAGE_KEY, {});
+const dismissedStore = createBrowserStore<Record<string, string>>(STORAGE_KEY, {});
 
 type HiddenReason = 'content' | 'manual' | 'listFilters';
 

@@ -1,4 +1,4 @@
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 
 type AnimeCardProps = {
     /** The anime entry to display on the card. */

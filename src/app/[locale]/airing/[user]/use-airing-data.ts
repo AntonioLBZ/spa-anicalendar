@@ -1,24 +1,22 @@
 import { notFound } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 
+import { useMediaList, useUser } from '@/adapters/react-query/airing';
+import { UserNotFoundError } from '@/application/airing/errors';
 import { useSeasonalFilters } from '@/contexts';
 import { accentFromProfileColor, useSettingsContext } from '@/contexts/settings-context';
 import { useUserContext } from '@/contexts/user-context';
+import { buildRequestedStatuses, selectPersonalAiring } from '@/domain/airing';
 import { useRouter } from '@/lib/i18n/navigation';
-import { isUserNotFoundError, useMediaList, useUser } from '@/services';
 
-import { buildRequestedStatuses, filterAiringEntries } from './use-airing-data.filters';
-
-import type { AiringFilters } from './use-airing-data.filters';
-import type { Provider } from '@/services/api/api.types';
-
-const NO_LIST_FILTERS: AiringFilters = { formats: [], onlyNewSeason: false };
+import type { Provider } from '@/domain/anime';
 
 const useAiringData = (userName: string | null, provider: Provider) => {
     const router = useRouter();
     const { setUser } = useUserContext();
     const { setProfileAccentColor } = useSettingsContext();
     const { filters } = useSeasonalFilters();
+    const { formats, onlyNewSeason, userList } = filters;
 
     useEffect(() => {
         if (!userName?.trim()) {
@@ -41,33 +39,19 @@ const useAiringData = (userName: string | null, provider: Provider) => {
         return () => setUser?.(undefined);
     }, [setUser]);
 
-    const requestedStatuses = useMemo(() => buildRequestedStatuses(filters.userList), [filters.userList]);
+    const requestedStatuses = useMemo(() => buildRequestedStatuses(userList), [userList]);
 
-    const mediaListQuery = useMediaList(provider, userQuery.data, requestedStatuses, {
-        formats: filters.formats,
-        onlyNewSeason: filters.onlyNewSeason,
-    });
+    const mediaListQuery = useMediaList(provider, userQuery.data, requestedStatuses, { formats, onlyNewSeason });
 
     const queryError = userQuery.error ?? mediaListQuery.error ?? null;
 
-    if (queryError && isUserNotFoundError(queryError)) {
+    if (queryError instanceof UserNotFoundError) {
         notFound();
     }
 
-    const entries = useMemo(
-        () =>
-            filterAiringEntries(mediaListQuery.data ?? [], {
-                formats: filters.formats,
-                onlyNewSeason: filters.onlyNewSeason,
-            }),
-        [mediaListQuery.data, filters.onlyNewSeason, filters.formats]
-    );
-
-    // Only the difference caused by the user's format / new-season choices; entries that are out of
-    // season regardless of filters aren't "hidden", they just don't belong in this schedule.
-    const filteredOutCount = useMemo(
-        () => filterAiringEntries(mediaListQuery.data ?? [], NO_LIST_FILTERS).length - entries.length,
-        [mediaListQuery.data, entries]
+    const { entries, filteredOutCount } = useMemo(
+        () => selectPersonalAiring(mediaListQuery.data ?? [], { formats, onlyNewSeason }, new Date()),
+        [mediaListQuery.data, formats, onlyNewSeason]
     );
 
     const retry = () => {

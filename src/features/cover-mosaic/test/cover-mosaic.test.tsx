@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CoverMosaic } from '../cover-mosaic';
 
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 
 const entry = (id: number, overrides: Partial<AnimeEntry> = {}): AnimeEntry => ({
     id,
@@ -37,7 +37,7 @@ describe('CoverMosaic', () => {
         );
 
         const sources = getTiles(container).map((tile) => tile.querySelector('img')?.getAttribute('src') ?? '');
-        expect(sources.every((src) => src.includes(encodeURIComponent('https://example.com/1.jpg')))).toBe(true);
+        expect(new Set(sources)).toEqual(new Set(['https://example.com/1.jpg']));
     });
 
     it('renders nothing until there are covers', () => {

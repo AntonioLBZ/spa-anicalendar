@@ -1,4 +1,5 @@
-import type { Provider } from '@/services/api/api.types';
+import type { TimeFormat, WeekStartDay } from '@/domain/airing';
+import type { Provider } from '@/domain/anime';
 
 type EmptyDaysMode = 'show' | 'hide';
 type ThemeMode = 'system' | 'light' | 'dark';
@@ -6,8 +7,6 @@ type ResolvedThemeMode = Exclude<ThemeMode, 'system'>;
 /** Color scheme setting: a named scheme, or `profile` to follow the last viewed AniList profile's color */
 type AccentColor = 'profile' | 'default' | 'anilist' | 'purple' | 'pink' | 'orange' | 'red' | 'green' | 'gray';
 type ResolvedAccentColor = Exclude<AccentColor, 'profile'>;
-type WeekStartDay = 'monday' | 'sunday';
-type TimeFormat = '12h' | '24h';
 type CalendarLayout = 'auto' | 'grid' | 'list';
 
 interface SettingsContextValue {

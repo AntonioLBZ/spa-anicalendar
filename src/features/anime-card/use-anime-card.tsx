@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useHover } from 'react-aria';
 
 import { useSettingsContext } from '@/contexts/settings-context';
-import { formatCountdown, getLocalAiringTime, getTimeUntilAiring, getWeeksUntilAiring } from '@/lib/airing';
+import { formatCountdown, getLocalAiringTime, getTimeUntilAiring, getWeeksUntilAiring } from '@/domain/airing';
 
 import type { AnimeCardProps } from './anime-card.types';
 import type { CSSProperties } from 'react';

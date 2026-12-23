@@ -6,13 +6,18 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Divider } from '@/components';
 import { useSeasonalFilters } from '@/contexts';
 import { useSettingsContext } from '@/contexts/settings-context';
+import {
+    filterByContent,
+    filterByHidden,
+    getNextAiringEntryId,
+    getTodayIndex,
+    groupByAiringDay,
+} from '@/domain/airing';
 import { AnimeCard } from '@/features/anime-card';
 import { EntryVisibilityControls } from '@/features/entry-visibility';
 import { SeasonalFiltersTrigger } from '@/features/seasonal-filters';
-import { getAiringDay, getAiringMinuteOfDay, getNextAiringEntryId, getTodayIndex } from '@/lib/airing';
 import { useLayoutMode } from '@/lib/use-layout-mode';
 
-import { filterByContent, filterByHidden } from './filters';
 import { WeeklyCalendarDay } from './weekly-calendar-day';
 import { getGridConfigForLayout } from './weekly-calendar-layout';
 import { WeeklyCalendarSkeleton } from './weekly-calendar-skeleton';
@@ -20,42 +25,6 @@ import { WeeklyCalendarSkeleton } from './weekly-calendar-skeleton';
 import './weekly-calendar.css';
 
 import type { ResolvedCalendarLayout, WeeklyCalendarProps } from './weekly-calendar.types';
-import type { WeekStartDay } from '@/contexts/settings-context';
-import type { AnimeEntry } from '@/services';
-
-type DayEntries = {
-    [day: number]: AnimeEntry[];
-};
-
-const groupByAiringDay = (
-    entries: AnimeEntry[],
-    weekStartDay: WeekStartDay
-): {
-    days: DayEntries;
-    noAiring: AnimeEntry[];
-} => {
-    const days: DayEntries = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-    const noAiring: AnimeEntry[] = [];
-
-    for (const entry of entries) {
-        if (entry.nextAiringEpisode) {
-            const day = getAiringDay(entry.nextAiringEpisode.airingAt, weekStartDay);
-            days[day].push(entry);
-        } else {
-            noAiring.push(entry);
-        }
-    }
-
-    for (const day of Object.values(days)) {
-        day.sort(
-            (a, b) =>
-                getAiringMinuteOfDay(a.nextAiringEpisode!.airingAt) -
-                getAiringMinuteOfDay(b.nextAiringEpisode!.airingAt)
-        );
-    }
-
-    return { days, noAiring };
-};
 
 const WeeklyCalendar = (props: WeeklyCalendarProps) => {
     const {

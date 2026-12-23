@@ -1,7 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 
+import { CANONICAL_ORIGIN, isLegacyHost } from './adapters/storage/site-migration';
 import { routing } from './lib/i18n/routing';
-import { CANONICAL_ORIGIN, isLegacyHost } from './lib/site-migration';
 
 import type { NextRequest } from 'next/server';
 

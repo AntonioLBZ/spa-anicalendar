@@ -1,5 +1,5 @@
 import type { AccentColor, EmptyDaysMode, TimeFormat, WeekStartDay, CalendarLayout } from '@/contexts';
-import type { Provider } from '@/services';
+import type { Provider } from '@/domain/anime';
 
 // Labels for these are rendered via next-intl in settings.tsx (namespace `settings`),
 // keyed by each value — these arrays only define the set/order of choices.

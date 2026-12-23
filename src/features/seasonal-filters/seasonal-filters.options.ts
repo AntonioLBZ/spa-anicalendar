@@ -1,5 +1,5 @@
 import type { ContentFilter, SeasonalFiltersState } from '@/contexts';
-import type { MediaFormat } from '@/services';
+import type { MediaFormat } from '@/domain/anime';
 
 const FORMAT_OPTIONS: MediaFormat[] = ['TV', 'TV_SHORT', 'MOVIE', 'SPECIAL', 'OVA', 'ONA', 'MUSIC'];
 

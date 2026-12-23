@@ -1,4 +1,4 @@
-import type { User } from '@/services';
+import type { User } from '@/domain/anime';
 
 type UserContextValue = {
     user?: User;

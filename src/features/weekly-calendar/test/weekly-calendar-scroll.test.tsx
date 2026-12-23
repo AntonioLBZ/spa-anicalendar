@@ -7,18 +7,8 @@ import { MemoryStorage } from '@/lib/test/memory-storage';
 
 import { WeeklyCalendar } from '../weekly-calendar';
 
-import type { AnimeEntry } from '@/services';
+import type { AnimeEntry } from '@/domain/anime';
 import type { ReactNode } from 'react';
-
-// Entries encode their day index in `airingAt`, and "today" is pinned to Thursday (index 3 with a Monday start).
-vi.mock('@/lib/airing', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@/lib/airing')>();
-    return {
-        ...actual,
-        getAiringDay: (airingAt: number) => airingAt,
-        getTodayIndex: () => 3,
-    };
-});
 
 const memoryStorage = new MemoryStorage();
 const scrollIntoView = vi.fn();
@@ -39,7 +29,7 @@ const makeEntry = (id: number, dayIndex: number): AnimeEntry => ({
     endDate: {},
     isAdult: false,
     genres: [],
-    nextAiringEpisode: { airingAt: dayIndex, episode: 2 },
+    nextAiringEpisode: { airingAt: new Date(2026, 0, 5 + dayIndex, 18).getTime() / 1000, episode: 2 },
 });
 
 const setLayout = (calendarLayout: 'grid' | 'list') =>
@@ -49,6 +39,8 @@ const setLayout = (calendarLayout: 'grid' | 'list') =>
     );
 
 beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 0, 8, 12));
     vi.stubGlobal('localStorage', memoryStorage);
     memoryStorage.clear();
     scrollIntoView.mockClear();
@@ -56,6 +48,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
 });
 

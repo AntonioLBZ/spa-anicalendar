@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import { getHiddenEntriesStore } from './hidden-entries-store';
+import { getHiddenEntriesStore } from '@/adapters/storage/hidden-entries-store';
 
 const useHiddenEntries = (scope: string) => {
     const store = getHiddenEntriesStore(scope);
