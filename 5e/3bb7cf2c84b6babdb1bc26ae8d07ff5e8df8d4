@@ -1,0 +1,18 @@
+docs/adr/0001-ports-and-adapters.md
+  h_d4e4638a3ad1fe 2
+docs/adr/0002-provider-roles.md
+  h_d4e4638a3ad1fe 2
+docs/adr/0003-browser-persistence.md
+  h_d4e4638a3ad1fe 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5e3bb7cf2c84b6babdb1bc26ae8d07ff5e8df8d4",
+  "prompts": {},
+  "humans": {
+    "h_d4e4638a3ad1fe": {
+      "author": "AntonioLBinditex <antoniolb@ext.inditex.com>"
+    }
+  }
+}
